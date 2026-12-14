@@ -1,4 +1,4 @@
-
+import os
 from fastmcp import FastMCP
 from text_counter import count_text
 
@@ -16,7 +16,7 @@ def count_text_tool(text: str) -> dict:
 
 if __name__ == "__main__":
     mcp.run(
-    transport="http",
-    host="127.0.0.1",
-    port=8000
-)
+        transport="http",
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 8000))
+    )
