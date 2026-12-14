@@ -2,6 +2,9 @@ import os
 from fastmcp import FastMCP
 from text_counter import count_text
 
+import re
+from collections import Counter
+
 mcp = FastMCP("Text Counter")
 
 
@@ -12,6 +15,27 @@ def count_text_tool(text: str) -> dict:
     в переданном тексте.
     """
     return count_text(text)
+
+
+@mcp.tool
+def word_frequency_tool(text: str, limit: int = 10) -> dict:
+    """
+    Анализирует частоту слов в тексте.
+    Возвращает общее количество слов,
+    количество уникальных слов и самые частые слова.
+    """
+    words = re.findall(r"[^\W\d_]+", text.casefold())
+
+    counter = Counter(words)
+
+    return {
+        "total_words": len(words),
+        "unique_words": len(counter),
+        "most_common": [
+            {"word": word, "count": count}
+            for word, count in counter.most_common(max(0, limit))
+        ]
+    }
 
 
 if __name__ == "__main__":
