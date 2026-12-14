@@ -5,6 +5,8 @@ from text_counter import count_text
 import re
 from collections import Counter
 
+from notes_db import save_note, search_notes
+
 mcp = FastMCP("Text Counter")
 
 
@@ -36,6 +38,22 @@ def word_frequency_tool(text: str, limit: int = 10) -> dict:
             for word, count in counter.most_common(max(0, limit))
         ]
     }
+
+
+@mcp.tool
+def save_note_tool(text: str) -> dict:
+    """
+    Сохраняет текстовую заметку в базе данных.
+    """
+    return save_note(text)
+
+
+@mcp.tool
+def search_notes_tool(query: str) -> list:
+    """
+    Ищет сохранённые заметки по фрагменту текста.
+    """
+    return search_notes(query)
 
 
 if __name__ == "__main__":
