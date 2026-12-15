@@ -5,7 +5,7 @@ from text_counter import count_text
 import re
 from collections import Counter
 
-from notes_db import save_note, search_notes
+from notes_db import save_note, search_notes, list_notes, delete_note
 
 mcp = FastMCP("Text Counter")
 
@@ -48,12 +48,31 @@ def save_note_tool(text: str) -> dict:
     return save_note(text)
 
 
+
 @mcp.tool
-def search_notes_tool(query: str) -> list:
+def search_notes_tool(query: str, limit: int = 10) -> list:
     """
-    Ищет сохранённые заметки по фрагменту текста.
+    Ищет заметки по фрагменту текста.
+    Возвращает не более limit результатов.
     """
-    return search_notes(query)
+    return search_notes(query, limit)
+
+
+@mcp.tool
+def list_notes_tool(limit: int = 10) -> list:
+    """
+    Показывает последние сохранённые заметки.
+    """
+    return list_notes(limit)
+
+
+@mcp.tool
+def delete_note_tool(note_id: int) -> dict:
+    """
+    Удаляет заметку по её идентификатору.
+    """
+    return delete_note(note_id)
+
 
 
 if __name__ == "__main__":
